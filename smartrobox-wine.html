@@ -38,6 +38,12 @@
     }
     /* Phone: centre-aligned layout. Article body text and form fields stay left-aligned for reading and typing. */
     @media (max-width: 820px) {
+      [data-r="navbar"] { position: relative !important; justify-content: center !important; min-height: 68px !important; }
+      [data-r="navbar"] > a:first-child > span { display: flex !important; flex-direction: column !important; align-items: center !important; line-height: 1.2 !important; font-size: 26px !important; text-indent: 0.2em !important; }
+      [data-r="navbar"] > a:first-child { position: relative !important; }
+      [data-r="navbar"] > a:first-child > div { position: absolute !important; right: 100% !important; top: 50% !important; transform: translateY(-50%) !important; margin-right: 8px !important; width: 52px !important; height: 52px !important; }
+      [data-r="navbar"] > a:first-child > span > span { margin-left: 0 !important; font-size: 20px !important; letter-spacing: 0.2em !important; text-indent: 0.2em !important; }
+      [data-r="navbar"] > [data-r="burger"] { position: absolute !important; right: 20px !important; top: 50% !important; transform: translateY(-50%) !important; }
       nav ~ :not(article) { text-align: center; }
       nav ~ :not(article) form { text-align: left; }
       nav ~ :not(article) form button { align-self: center !important; }
