@@ -13,6 +13,14 @@ step — the pages are plain HTML/CSS/JS served as-is.
   `SSH_PRIVATE_KEY`/`DEPLOY_PATH`, port 10022) and runs `git pull origin html`.
   No `workflow_dispatch`, so re-running a failed run needs `gh run rerun <id>`.
 
+## Publishing now happens from the claude.ai chat
+
+Claude Design is deprecated. The content is the claude.ai artifact "Landing page
+recreation", and `DEPLOY.md` describes how that chat publishes it (`publish`
+branch, `scripts/publish-design.mjs`, `.github/workflows/publish.yml`). The
+`DesignSync` procedure below is historical. Its gotchas about filenames, large
+files and Xserver still apply.
+
 ## The recurring task: "sync+commit+push"
 
 When asked to sync, pull whatever changed in the Claude Design project into

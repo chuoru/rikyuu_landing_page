@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - html
+  workflow_call:
 
 jobs:
   deploy:

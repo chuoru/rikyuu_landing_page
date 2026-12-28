@@ -1,0 +1,48 @@
+---
+name: Publish design
+
+# The claude.ai chat pushes raw artifact files to design/ on the publish branch.
+# This converts them, commits the result to html and deploys it.
+on:
+  push:
+    branches:
+      - publish
+    paths:
+      - design/**
+
+concurrency: publish-design
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: html
+
+      - name: Convert design files into site files
+        run: |
+          git fetch origin publish
+          git archive FETCH_HEAD design | tar -x -C "$RUNNER_TEMP"
+          node scripts/publish-design.mjs "$RUNNER_TEMP/design" .
+
+      - name: Commit to html
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site already matches design/"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "sync: publish design from claude.ai"
+          git push origin HEAD:html
+
+  # A push made with GITHUB_TOKEN does not trigger deploy.yml, so call it here.
+  deploy:
+    needs: build
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
