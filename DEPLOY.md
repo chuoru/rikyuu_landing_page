@@ -21,6 +21,9 @@ The connector writes text only.
 
 - **Images.** Ask the user to upload them on github.com to the `publish` branch,
   under `design/uploads/` or `design/assets/`, before pushing the pages.
+- **Changed images need a new name.** Browsers keep an image for up to 7 days,
+  so reusing a name shows visitors the old picture. Add a version suffix, such as
+  `cafe-v2.png`, and update every page that uses it.
 - **Videos.** They are not in git. The user copies them to the server with `scp`.
 - **`.image-slots.state.json`.** Too large to retype. Use a normal image file in
   `uploads/` instead of a new drag-and-drop slot.
