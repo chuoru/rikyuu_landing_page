@@ -20,6 +20,11 @@
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-thumb { background: rgba(184,150,46,0.35); }
     image-slot { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; display: block !important; }
+    @media (max-width: 1024px) {
+      [data-r="navlinks"] { display: none !important; }
+      [data-r="burger"] { display: flex !important; }
+      [data-r="mobilemenu"] { display: block !important; }
+    }
     @media (max-width: 820px) {
       [data-r="navbar"] { padding: 12px 20px !important; }
       [data-r="navlinks"] { display: none !important; }
@@ -43,16 +48,16 @@
         <div style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0;">
           <img src="public/rikyuu_no_text.jpeg" alt="Rikyu Robotics" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         </div>
-        <span style="letter-spacing: 0.2em; font-size: 14px; font-weight: 500; color: #F5F0E8;">利休<span style="color: var(--gold); letter-spacing: 0.3em; font-size: 12px; margin-left: 8px; font-weight: 300;">ROBOTICS</span></span>
+        <span style="letter-spacing: 0.2em; font-size: 15px; font-weight: 500; color: #F5F0E8;">利休<span style="color: var(--gold); letter-spacing: 0.3em; font-size: 13px; margin-left: 8px; font-weight: 300;">ROBOTICS</span></span>
       </a>
-      <div data-r="navlinks" style="display: flex; align-items: center; gap: 28px;">
-        <a href="index.html#product" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">製品</a>
-        <a href="index.html#rd" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">研究開発</a>
-        <a href="#top" style="font-size: 14px; letter-spacing: 0.1em; color: var(--gold);">開発LABO</a>
-        <a href="index.html#events" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">イベント</a>
-        <a href="index.html#company" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">企業情報</a>
-        <a href="blog.html" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">ブログ</a>
-        <a href="index.html#contact" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">お問い合わせ</a>
+      <div data-r="navlinks" style="display: flex; align-items: center; gap: 20px;">
+        <a href="index.html#product" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">製品</a>
+        <a href="index.html#rd" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">研究開発</a>
+        <a href="#top" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: var(--gold);">開発LABO</a>
+        <a href="index.html#events" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">イベント</a>
+        <a href="index.html#company" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">企業情報</a>
+        <a href="blog.html" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">ブログ</a>
+        <a href="index.html#contact" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70);" style-hover="color: var(--gold);">お問い合わせ</a>
       </div>
       <button data-r="burger" type="button" onClick="{{ toggleMenu }}" aria-label="メニュー" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(184,150,46,0.6); background: transparent; color: var(--gold); cursor: pointer; flex-shrink: 0; padding: 0;">
         <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
@@ -66,13 +71,13 @@
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <div data-r="mobilemenu" style="display: none; border-top: 1px solid rgba(245,240,232,0.10); padding: 4px 20px 20px;">
         <div style="display: flex; flex-direction: column;">
-          <a href="index.html#product" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">製品</a>
-          <a href="index.html#rd" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">研究開発</a>
-          <a href="#top" onClick="{{ closeMenu }}" style="color: var(--gold); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">開発LABO</a>
-          <a href="index.html#events" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">イベント</a>
-          <a href="index.html#company" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">企業情報</a>
-          <a href="blog.html" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">ブログ</a>
-          <a href="index.html#contact" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">お問い合わせ</a>
+          <a href="index.html#product" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">製品</a>
+          <a href="index.html#rd" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">研究開発</a>
+          <a href="#top" onClick="{{ closeMenu }}" style="color: var(--gold); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">開発LABO</a>
+          <a href="index.html#events" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">イベント</a>
+          <a href="index.html#company" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">企業情報</a>
+          <a href="blog.html" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">ブログ</a>
+          <a href="index.html#contact" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);">お問い合わせ</a>
         </div>
       </div>
     </sc-if>
@@ -84,11 +89,11 @@
     <div data-r="wrap" style="max-width: 1152px; margin: 0 auto; padding: 0 40px; position: relative;">
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">開発LABO</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">開発LABO</span>
       </div>
       <h1 style="margin: 0; color: var(--green-deep); font-weight: 300; line-height: 1.2; font-size: clamp(40px, 5.4vw, 76px); letter-spacing: 0.02em;">利休開発<span style="color: var(--gold);">LABO</span></h1>
-      <p style="margin: 28px 0 0; max-width: 620px; color: rgba(26,58,42,0.60); font-size: 15px; line-height: 2; font-weight: 300; text-wrap: pretty;">開発の現場から、日々の記録を。試作、検証、展示会の様子や、社外へお持ちした資料をここに残していきます。</p>
-      <p style="margin: 12px 0 0; color: rgba(26,58,42,0.35); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; font-family: var(--font-mono);">Inside the Lab — Notes, Scenes, Materials</p>
+      <p style="margin: 28px 0 0; max-width: 620px; color: rgba(26,58,42,0.60); font-size: 16px; line-height: 2; font-weight: 300; text-wrap: pretty;">開発の現場から、日々の記録を。試作、検証、展示会の様子や、社外へお持ちした資料をここに残していきます。</p>
+      <p style="margin: 12px 0 0; color: rgba(26,58,42,0.35); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-family: var(--font-mono);">Inside the Lab — Notes, Scenes, Materials</p>
     </div>
   </header>
 
@@ -99,7 +104,7 @@
       <!-- Filters -->
       <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 40px; border-bottom: 1px solid rgba(26,58,42,0.12); margin-bottom: 48px;">
         <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-          <button type="button" onClick="{{ f.onClick }}" style="border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; padding: 10px 20px; cursor: pointer; font-family: var(--font-mono); transition: all 0.25s;">{{ f.label }}</button>
+          <button type="button" onClick="{{ f.onClick }}" style="border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; padding: 10px 20px; cursor: pointer; font-family: var(--font-mono); transition: all 0.25s;">{{ f.label }}</button>
         </sc-for>
       </div>
 
@@ -111,11 +116,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.09.02</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.09.02</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">画像認識デモ風景</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">画像認識デモ風景</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -126,11 +131,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">展示会 / Exhibition</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">展示会 / Exhibition</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.06.12</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.06.12</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">展示会向け　バリ取りデモ機</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">展示会向け　バリ取りデモ機</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -141,11 +146,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">展示会 / Exhibition</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">展示会 / Exhibition</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.06.11</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.06.11</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">ROBOT TECHNOLOGY JAPAN 2026 ブース</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">ROBOT TECHNOLOGY JAPAN 2026 ブース</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -156,11 +161,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.08.05</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.08.05</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">セル外装パネルの仮組み</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">セル外装パネルの仮組み</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -171,11 +176,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.08.26</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.08.26</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">ロボットハンドテスト</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">ロボットハンドテスト</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -186,11 +191,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.08.19</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.08.19</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">動作検証</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">動作検証</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -201,11 +206,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.07.29</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.07.29</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">ティーチング作業の様子</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">ティーチング作業の様子</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -216,11 +221,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.07.01</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.07.01</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">現場搬入と設置調整</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">現場搬入と設置調整</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -231,11 +236,11 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.07.15</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.07.15</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">シミュレーション環境の構築</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">シミュレーション環境の構築</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -246,26 +251,26 @@
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">開発風景 / Lab</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.09.06</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.09.06</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">フィジカルAI学習トレーニング</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">フィジカルAI学習トレーニング</p>
             </figcaption>
           </figure>
         </sc-if>
         <sc-if value="{{ showPhotoCard }}" hint-placeholder-val="{{ true }}">
           <figure style="margin: 0; border: 1px solid rgba(26,58,42,0.12); display: flex; flex-direction: column; transition: border-color 0.3s;" style-hover="border-color: rgba(184,150,46,0.5);">
             <div style="position: relative; aspect-ratio: 4 / 3; background: rgba(26,58,42,0.04); overflow: hidden;">
-              <img src="uploads/画像デモ.png" alt="画像認識デモ" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center;">
+              <img src="uploads/画像デモ.png" alt="画像認識デモ" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center;">
             </div>
             <figcaption style="padding: 22px; border-top: 1px solid rgba(26,58,42,0.12);">
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
+                <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">作業イメージ / Work</span>
                 <span style="width: 14px; height: 1px; background: rgba(26,58,42,0.25);"></span>
-                <span style="color: rgba(26,58,42,0.40); font-size: 10px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.06.20</span>
+                <span style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">2026.06.20</span>
               </div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">画像認識デモ — 人物姿勢推定とシーン判定</p>
+              <p style="margin: 0; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7; text-wrap: pretty;">画像認識デモ — 人物姿勢推定とシーン判定</p>
             </figcaption>
           </figure>
         </sc-if>
@@ -278,13 +283,13 @@
     <div data-r="wrap" style="max-width: 1152px; margin: 0 auto; padding: 0 40px;">
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">動画</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">動画</span>
       </div>
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
         <h2 style="margin: 0; color: var(--cream); font-weight: 300; line-height: 1.25; font-size: 40px; letter-spacing: 0.15em;">動作の記録</h2>
-        <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Motion Archive</p>
+        <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Motion Archive</p>
       </div>
-      <p style="margin: 32px 0 48px; max-width: 620px; color: rgba(245,240,232,0.65); font-size: 15px; line-height: 2; font-weight: 300; text-wrap: pretty;">試作機の動作検証や、現場での稼働の様子を短い映像で記録しています。</p>
+      <p style="margin: 32px 0 48px; max-width: 620px; color: rgba(245,240,232,0.65); font-size: 16px; line-height: 2; font-weight: 300; text-wrap: pretty;">試作機の動作検証や、現場での稼働の様子を短い映像で記録しています。</p>
 
       <div data-r="grid2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;">
         <sc-for list="{{ videos }}" as="v" hint-placeholder-count="2">
@@ -299,14 +304,14 @@
                 </div>
                 <span style="position: absolute; bottom: 0; left: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(15,36,25,0.85); pointer-events: none;">
                   <svg style="width: 12px; height: 12px; color: var(--gold);" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-                  <span style="color: rgba(245,240,232,0.85); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; font-family: var(--font-mono);">Video</span>
+                  <span style="color: rgba(245,240,232,0.85); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; font-family: var(--font-mono);">Video</span>
                 </span>
               </sc-if>
             </div>
             <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-              <span style="color: rgba(184,150,46,0.7); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); display: block; margin-bottom: 12px;">{{ v.index }}</span>
+              <span style="color: rgba(184,150,46,0.7); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); display: block; margin-bottom: 12px;">{{ v.index }}</span>
               <p style="margin: 0 0 6px; color: var(--cream); font-size: 17px; font-weight: 300; letter-spacing: 0.08em;">{{ v.title }}</p>
-              <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 10px; letter-spacing: 0.2em; font-family: var(--font-mono);">{{ v.date }}</p>
+              <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 12px; letter-spacing: 0.2em; font-family: var(--font-mono);">{{ v.date }}</p>
             </div>
           </div>
         </sc-for>
@@ -319,13 +324,13 @@
     <div data-r="wrap" style="max-width: 1152px; margin: 0 auto; padding: 0 40px;">
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">資料</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">資料</span>
       </div>
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
         <h2 style="margin: 0; color: var(--green-deep); font-weight: 300; line-height: 1.25; font-size: 40px; letter-spacing: 0.15em;">プレゼン資料</h2>
-        <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Materials</p>
+        <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Materials</p>
       </div>
-      <p style="margin: 32px 0 48px; max-width: 620px; color: rgba(26,58,42,0.60); font-size: 15px; line-height: 2; font-weight: 300; text-wrap: pretty;">展示会や説明会でお使いいただいた資料を掲載しています。</p>
+      <p style="margin: 32px 0 48px; max-width: 620px; color: rgba(26,58,42,0.60); font-size: 16px; line-height: 2; font-weight: 300; text-wrap: pretty;">展示会や説明会でお使いいただいた資料を掲載しています。</p>
 
       <div data-r="grid3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
         <sc-for list="{{ materials }}" as="m" hint-placeholder-count="3">
@@ -339,16 +344,16 @@
               </sc-if>
             </div>
             <div style="padding: 24px; display: flex; flex-direction: column; flex: 1;">
-              <span style="color: var(--gold); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); display: block; margin-bottom: 12px;">{{ m.kind }}</span>
-              <p style="margin: 0 0 8px; color: var(--green-deep); font-size: 16px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7;">{{ m.title }}</p>
-              <p style="margin: 0; color: rgba(26,58,42,0.45); font-size: 11px; letter-spacing: 0.15em; font-family: var(--font-mono);">{{ m.meta }}</p>
+              <span style="color: var(--gold); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); display: block; margin-bottom: 12px;">{{ m.kind }}</span>
+              <p style="margin: 0 0 8px; color: var(--green-deep); font-size: 17px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.7;">{{ m.title }}</p>
+              <p style="margin: 0; color: rgba(26,58,42,0.45); font-size: 12px; letter-spacing: 0.15em; font-family: var(--font-mono);">{{ m.meta }}</p>
               <sc-if value="{{ m.href }}" hint-placeholder-val="{{ false }}">
-                <span style="margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">カタログを見る
+                <span style="margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">カタログを見る
                   <svg style="width: 11px; height: 11px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M13 6l6 6-6 6"></path></svg>
                 </span>
               </sc-if>
               <sc-if value="{{ m.pending }}" hint-placeholder-val="{{ true }}">
-                <span style="margin-top: auto; padding-top: 24px; color: rgba(26,58,42,0.45); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">準備中</span>
+                <span style="margin-top: auto; padding-top: 24px; color: rgba(26,58,42,0.45); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">準備中</span>
               </sc-if>
             </div>
           </a>
@@ -361,11 +366,11 @@
   <footer style="background: var(--green-deep); padding: 48px 40px; border-top: 1px solid rgba(245,240,232,0.10);">
     <div style="max-width: 1152px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
       <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="color: rgba(245,240,232,0.80); letter-spacing: 0.2em; font-size: 14px;">利休</span>
-        <span style="color: rgba(184,150,46,0.60); letter-spacing: 0.4em; font-size: 12px;">ROBOTICS</span>
+        <span style="color: rgba(245,240,232,0.80); letter-spacing: 0.2em; font-size: 15px;">利休</span>
+        <span style="color: rgba(184,150,46,0.60); letter-spacing: 0.4em; font-size: 13px;">ROBOTICS</span>
       </div>
-      <p style="margin: 0; color: rgba(245,240,232,0.30); font-size: 12px; letter-spacing: 0.1em;">© 2026 株式会社利休 All rights reserved.</p>
-      <a href="index.html" style="color: rgba(245,240,232,0.40); font-size: 12px; letter-spacing: 0.1em;" style-hover="color: var(--gold);">← トップへ戻る</a>
+      <p style="margin: 0; color: rgba(245,240,232,0.30); font-size: 13px; letter-spacing: 0.1em;">© 2026 株式会社利休 All rights reserved.</p>
+      <a href="index.html" style="color: rgba(245,240,232,0.40); font-size: 13px; letter-spacing: 0.1em;" style-hover="color: var(--gold);">← トップへ戻る</a>
     </div>
   </footer>
 

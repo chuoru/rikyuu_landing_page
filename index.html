@@ -19,6 +19,11 @@
     @keyframes rkScrollBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-thumb { background: rgba(184,150,46,0.35); }
+    @media (max-width: 1024px) {
+      [data-r="navlinks"] { display: none !important; }
+      [data-r="burger"] { display: flex !important; }
+      [data-r="mobilemenu"] { display: block !important; }
+    }
     @media (max-width: 820px) {
       [data-r="navbar"] { padding: 12px 20px !important; }
       [data-r="navlinks"] { display: none !important; }
@@ -31,6 +36,7 @@
       [data-r="split-a"] { padding: 64px 20px !important; }
       [data-r="split-b"] { min-height: 58vh !important; }
       [data-r="grid2"] { grid-template-columns: 1fr !important; gap: 48px !important; }
+      [data-r="ev-detail"] { grid-template-columns: 1fr !important; gap: 24px !important; padding: 0 0 32px !important; }
       [data-r="grid3"] { grid-template-columns: 1fr !important; }
       [data-r="slide-row"] { flex-direction: column !important; }
       [data-r="hero-pad"] { padding: 0 20px !important; }
@@ -55,17 +61,17 @@
         <div style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0;">
           <img src="public/rikyuu_no_text.jpeg" alt="Rikyu Robotics" style="width: 100%; height: 100%; object-fit: cover; display: block;">
         </div>
-        <span data-nav-title="" style="letter-spacing: 0.2em; font-size: 14px; font-weight: 500; color: #F5F0E8; transition: color 0.1s linear;">利休<span style="color: var(--gold); letter-spacing: 0.3em; font-size: 12px; margin-left: 8px; font-weight: 300;">ROBOTICS</span></span>
+        <span data-nav-title="" style="letter-spacing: 0.2em; font-size: 15px; font-weight: 500; color: #F5F0E8; transition: color 0.1s linear;">利休<span style="color: var(--gold); letter-spacing: 0.3em; font-size: 13px; margin-left: 8px; font-weight: 300;">ROBOTICS</span></span>
       </a>
-      <div data-r="navlinks" style="display: flex; align-items: center; gap: 26px;">
-        <a data-nav-link="" href="#product" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">製品</a>
-        <a data-nav-link="" href="#rd" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">研究開発</a>
-        <a data-nav-link="" href="rikyu-lab.html" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">開発LABO</a>
-        <a data-nav-link="" href="#events" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">イベント</a>
-        <a data-nav-link="" href="#company" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">企業情報</a>
-        <a data-nav-link="" href="blog.html" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">ブログ</a>
-        <a data-nav-link="" href="#contact" style="font-size: 14px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">お問い合わせ</a>
-        <button type="button" style="font-size: 12px; letter-spacing: 0.3em; border: 1px solid rgba(184,150,46,0.6); color: var(--gold); background: transparent; padding: 6px 16px; cursor: pointer; transition: all 0.2s;" style-hover="background: var(--gold); color: var(--cream); border-color: var(--gold);">EN</button>
+      <div data-r="navlinks" style="display: flex; align-items: center; gap: 20px;">
+        <a data-nav-link="" href="#product" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">製品</a>
+        <a data-nav-link="" href="#rd" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">研究開発</a>
+        <a data-nav-link="" href="rikyu-lab.html" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">開発LABO</a>
+        <a data-nav-link="" href="#events" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">イベント</a>
+        <a data-nav-link="" href="#company" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">企業情報</a>
+        <a data-nav-link="" href="blog.html" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">ブログ</a>
+        <a data-nav-link="" href="#contact" style="white-space: nowrap; flex-shrink: 0; font-size: 15px; letter-spacing: 0.1em; color: rgba(245,240,232,0.70); text-decoration: none; transition: color 0.15s;" style-hover="color: var(--gold);">お問い合わせ</a>
+        <button type="button" style="white-space: nowrap; flex-shrink: 0; font-size: 13px; letter-spacing: 0.3em; border: 1px solid rgba(184,150,46,0.6); color: var(--gold); background: transparent; padding: 6px 16px; cursor: pointer; transition: all 0.2s;" style-hover="background: var(--gold); color: var(--cream); border-color: var(--gold);">EN</button>
       </div>
         <button data-r="burger" type="button" onClick="{{ toggleMenu }}" aria-label="メニュー" aria-expanded="{{ menuOpen }}" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(184,150,46,0.6); background: transparent; color: var(--gold); cursor: pointer; flex-shrink: 0; padding: 0;">
           <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
@@ -79,14 +85,14 @@
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <div data-r="mobilemenu" style="display: none; border-top: 1px solid rgba(245,240,232,0.10); padding: 4px 20px 20px;">
         <div style="display: flex; flex-direction: column;">
-            <a data-nav-link href="#product" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">製品</a>
-            <a data-nav-link href="#rd" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">研究開発</a>
-            <a data-nav-link href="rikyu-lab.html" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">開発LABO</a>
-            <a data-nav-link href="#events" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">イベント</a>
-            <a data-nav-link href="#company" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">企業情報</a>
-            <a data-nav-link href="blog.html" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">ブログ</a>
-            <a data-nav-link href="#contact" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 15px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">お問い合わせ</a>
-          <button type="button" onClick="{{ closeMenu }}" style="align-self: flex-start; margin-top: 20px; font-size: 12px; letter-spacing: 0.3em; border: 1px solid rgba(184,150,46,0.6); color: var(--gold); background: transparent; padding: 10px 20px; cursor: pointer; font-family: var(--font-mono);">EN</button>
+            <a data-nav-link href="#product" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">製品</a>
+            <a data-nav-link href="#rd" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">研究開発</a>
+            <a data-nav-link href="rikyu-lab.html" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">開発LABO</a>
+            <a data-nav-link href="#events" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">イベント</a>
+            <a data-nav-link href="#company" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">企業情報</a>
+            <a data-nav-link href="blog.html" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">ブログ</a>
+            <a data-nav-link href="#contact" onClick="{{ closeMenu }}" style="color: rgba(245,240,232,0.80); font-size: 16px; letter-spacing: 0.12em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.08);" style-hover="color: var(--gold);">お問い合わせ</a>
+          <button type="button" onClick="{{ closeMenu }}" style="align-self: flex-start; margin-top: 20px; font-size: 13px; letter-spacing: 0.3em; border: 1px solid rgba(184,150,46,0.6); color: var(--gold); background: transparent; padding: 10px 20px; cursor: pointer; font-family: var(--font-mono);">EN</button>
         </div>
       </div>
     </sc-if>
@@ -132,7 +138,7 @@
           </div>
           <div data-meta="" style="display: flex; align-items: center; gap: 32px;">
             <div style="width: 48px; height: 1px; background: rgba(184,150,46,0.6);"></div>
-            <span style="color: rgba(245,240,232,0.30); font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase; font-family: var(--font-mono);">Rikyu Robotics</span>
+            <span style="color: rgba(245,240,232,0.30); font-size: 12px; letter-spacing: 0.45em; text-transform: uppercase; font-family: var(--font-mono);">Rikyu Robotics</span>
           </div>
         </div>
       </div>
@@ -185,7 +191,7 @@
 
       <!-- Scroll indicator -->
       <div data-scroll="" style="position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px;">
-        <span style="color: rgba(245,240,232,0.20); font-size: 12px; letter-spacing: 0.4em;">SCROLL</span>
+        <span style="color: rgba(245,240,232,0.20); font-size: 13px; letter-spacing: 0.4em;">SCROLL</span>
         <svg style="width: 14px; height: 14px; color: rgba(245,240,232,0.20); animation: rkScrollBounce 2s ease-in-out infinite;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path>
         </svg>
@@ -201,15 +207,15 @@
       <!-- Header -->
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">製品</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">製品</span>
       </div>
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
         <div>
           <h2 style="margin: 0 0 10px; color: var(--cream); font-weight: 300; line-height: 1.25; font-size: 44px; letter-spacing: 0.15em;">スマートロボックス</h2>
-          <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Star Robox — Modular Robot Cell</p>
+          <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Star Robox — Modular Robot Cell</p>
         </div>
         <div style="display: flex; align-items: center; gap: 28px;">
-          <span style="color: rgba(245,240,232,0.50); font-size: 12px; letter-spacing: 0.25em; font-family: var(--font-mono);">{{ counter }}</span>
+          <span style="color: rgba(245,240,232,0.50); font-size: 13px; letter-spacing: 0.25em; font-family: var(--font-mono);">{{ counter }}</span>
           <div style="display: flex; gap: 12px;">
             <button type="button" onClick="{{ onPrev }}" aria-label="前へ" style="width: 44px; height: 44px; border: 1px solid rgba(184,150,46,0.6); background: transparent; color: var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" style-hover="background: var(--gold); color: var(--cream);">
               <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"></path></svg>
@@ -221,96 +227,52 @@
         </div>
       </div>
 
-      <p style="margin: 32px 0 48px; max-width: 620px; color: rgba(245,240,232,0.65); font-size: 15px; line-height: 2; font-weight: 300; text-wrap: pretty;">1台のモジュール型プラットフォームが、設置環境とタスクに合わせて姿を変えます。以下は代表的な構成例です。</p>
+      <p style="margin: 32px 0 48px; max-width: 620px; color: rgba(245,240,232,0.65); font-size: 16px; line-height: 2; font-weight: 300; text-wrap: pretty;">1台のモジュール型プラットフォームが、設置環境とタスクに合わせて姿を変えます。以下は代表的な構成例です。</p>
 
       <!-- Horizontal slider — 5 slides × 2 products -->
       <div style="overflow: hidden;">
         <div style="display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.1, 1); transform: {{ trackTransform }};">
             <div data-r="slide-row" style="flex: 0 0 100%; display: flex; gap: 24px; box-sizing: border-box;">
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
+              <a href="smartrobox-matcha.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
                 <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/01_%E5%B7%A5%E5%A0%B4%E7%94%A8.png" alt="Factory Standard" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
+                  <img src="uploads/macha.jpg" alt="SmartROBOX（抹茶）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 45%;">
                 </div>
                 <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">01</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">工場用スタンダード</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Factory Standard</p>
+                  <span style="color: rgba(184,150,46,0.6); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">01</span>
+                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">SmartROBOX（抹茶）</p>
+                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Matcha</p>
                 </div>
               </a>
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
+              <a href="smartrobox-tomato.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
                 <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/02_monitor%20base.png" alt="Monitor Base" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
+                  <img src="uploads/tomato.jpg" alt="SmartROBOX（トマト）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 45%;">
                 </div>
                 <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">02</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">モニターベース</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Monitor Base</p>
-                </div>
-              </a>
-            </div>
-            <div data-r="slide-row" style="flex: 0 0 100%; display: flex; gap: 24px; box-sizing: border-box;">
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
-                <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/03_wood%20base.png" alt="Wood Base" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
-                </div>
-                <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">03</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">ウッドベース</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Wood Base</p>
-                </div>
-              </a>
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
-                <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/04_double%20arm.png" alt="Dual Arm Station" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
-                </div>
-                <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">04</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">双腕ステーション</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Dual Arm Station</p>
+                  <span style="color: rgba(184,150,46,0.6); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">02</span>
+                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">SmartROBOX（トマト）</p>
+                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Tomato</p>
                 </div>
               </a>
             </div>
             <div data-r="slide-row" style="flex: 0 0 100%; display: flex; gap: 24px; box-sizing: border-box;">
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
+              <a href="smartrobox-cafe.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
                 <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/05_%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3.png" alt="Clean Standard" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
+                  <img src="uploads/cafe.png" alt="SmartROBOX（カフェ）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 40%;">
                 </div>
                 <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">05</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">クリーンスタンダード</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Clean Standard</p>
+                  <span style="color: rgba(184,150,46,0.6); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">03</span>
+                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">SmartROBOX（カフェ）</p>
+                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Cafe</p>
                 </div>
               </a>
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
+              <a href="smartrobox-wine.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
                 <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/06_%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AA%E3%83%83%E3%82%B7%E3%83%A5.png" alt="Stylish White" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
+                  <img src="uploads/wine.jpeg" alt="SmartROBOX（ワイン）" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 45%;">
                 </div>
                 <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">06</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">スタイリッシュホワイト</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Stylish White</p>
-                </div>
-              </a>
-            </div>
-            <div data-r="slide-row" style="flex: 0 0 100%; display: flex; gap: 24px; box-sizing: border-box;">
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
-                <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/07_%E6%B8%A9%E3%81%8B%E3%81%BF.png" alt="Warm Wood" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
-                </div>
-                <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">07</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">ウォームウッド</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Warm Wood</p>
-                </div>
-              </a>
-              <a href="product-detail.html" style="flex: 1; border: 1px solid rgba(245,240,232,0.10); display: flex; flex-direction: column; transition: border-color 0.3s; text-decoration: none;" style-hover="border-color: rgba(184,150,46,0.50);">
-                <div style="position: relative; aspect-ratio: 16 / 10; background: #0F2419; overflow: hidden;">
-                  <img src="https://lustrous-melba-54b4e3.netlify.app/assets/images/12_%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB.png" alt="Table Top" style="position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); display: block; object-fit: contain; object-position: center;">
-                </div>
-                <div style="padding: 24px; border-top: 1px solid rgba(245,240,232,0.10);">
-                  <span style="color: rgba(184,150,46,0.6); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">08</span>
-                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">テーブルトップ</p>
-                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Table Top</p>
+                  <span style="color: rgba(184,150,46,0.6); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.15em; display: block; margin-bottom: 12px;">04</span>
+                  <p style="margin: 0 0 6px; color: var(--cream); font-size: 20px; letter-spacing: 0.1em; font-weight: 300;">SmartROBOX（ワイン）</p>
+                  <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-mono);">Wine</p>
                 </div>
               </a>
             </div>
@@ -330,72 +292,72 @@
   </section>
 
   <!-- ══════════ CUSTOMIZE PRODUCT (light) ══════════ -->
-  <section id="custom" data-nav-bg="#F5F0E8" data-r="split" style="display: flex; flex-direction: row; min-height: 100vh; background: var(--cream);">
+  <section id="custom" data-nav-bg="#F5F0E8" data-r="split" style="display: flex; flex-direction: row; min-height: 80vh; background: var(--cream);">
     <!-- Left 30% -->
-    <div data-r="split-a" style="width: 30%; display: flex; flex-direction: column; justify-content: space-between; padding: 80px 40px; border-right: 1px solid rgba(26,58,42,0.10);">
+    <div data-r="split-a" style="width: 42%; display: flex; flex-direction: column; justify-content: space-between; padding: 96px 64px; border-right: 1px solid rgba(26,58,42,0.10);">
       <div>
-        <span style="color: var(--gold); letter-spacing: 0.35em; font-size: 10px; font-family: var(--font-mono); text-transform: uppercase; display: block; margin-bottom: 32px;">カストマイズ</span>
-        <h2 style="margin: 0; font-size: 36px; font-weight: 300; color: var(--green-deep); letter-spacing: 0.05em; margin-bottom: 4px;">カストマイズ製品</h2>
-        <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); margin-bottom: 32px;">Custom Solutions</p>
+        <span style="color: var(--gold); letter-spacing: 0.35em; font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; display: block; margin-bottom: 32px;">カスタマイズ</span>
+        <h2 style="margin: 0; font-size: 36px; font-weight: 300; color: var(--green-deep); letter-spacing: 0.05em; margin-bottom: 4px;">カスタマイズ製品</h2>
+        <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); margin-bottom: 32px;">Custom Solutions</p>
         <div style="width: 32px; height: 1px; background: var(--gold); margin-bottom: 32px;"></div>
-        <p style="margin: 0; color: rgba(26,58,42,0.70); font-size: 14px; line-height: 2; font-weight: 300;">用途に合わせて設計する、一台限りの一手。</p>
+        <p style="margin: 0; color: rgba(26,58,42,0.70); font-size: 15px; line-height: 2; font-weight: 300;">用途に合わせて設計する、一台限りの一手。</p>
       </div>
 
       <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 40px 0;">
         <div style="border-top: 1px solid rgba(26,58,42,0.10);">
           <sc-for list="{{ capabilities }}" as="cap" hint-placeholder-count="6">
             <div style="display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(26,58,42,0.10);">
-              <span style="color: rgba(184,150,46,0.7); font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.15em; padding-top: 2px; flex-shrink: 0;">{{ cap.index }}</span>
+              <span style="color: rgba(184,150,46,0.7); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.15em; padding-top: 2px; flex-shrink: 0;">{{ cap.index }}</span>
               <div>
-                <p style="margin: 0; color: var(--green-deep); font-size: 12px; letter-spacing: 0.12em; font-weight: 300; margin-bottom: 2px;">{{ cap.title }}</p>
-                <p style="margin: 0; color: rgba(26,58,42,0.45); font-size: 10px; line-height: 1.5; font-family: var(--font-mono);">{{ cap.desc }}</p>
+                <p style="margin: 0; color: var(--green-deep); font-size: 13px; letter-spacing: 0.12em; font-weight: 300; margin-bottom: 2px;">{{ cap.title }}</p>
+                <p style="margin: 0; color: rgba(26,58,42,0.45); font-size: 12px; line-height: 1.5; font-family: var(--font-mono);">{{ cap.desc }}</p>
               </div>
             </div>
           </sc-for>
         </div>
       </div>
 
-      <p style="margin: 0; color: rgba(26,58,42,0.30); font-size: 9px; letter-spacing: 0.2em; font-family: var(--font-mono); text-transform: uppercase;">オーダーメイド・ロボティクス</p>
+      <p style="margin: 0; color: rgba(26,58,42,0.30); font-size: 11px; letter-spacing: 0.2em; font-family: var(--font-mono); text-transform: uppercase;">オーダーメイド・ロボティクス</p>
     </div>
 
     <!-- Right 70% -->
-    <div data-r="split-b" style="width: 70%; position: relative; background: rgba(26,58,42,0.04); border-left: 1px solid rgba(26,58,42,0.10);">
-      <img src="assets/custom-product.webp" alt="カストマイズ製品" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center;">
+    <div data-r="split-b" style="width: 58%; position: relative; background: rgba(26,58,42,0.04); border-left: 1px solid rgba(26,58,42,0.10);">
+      <image-slot id="customImg" shape="rect" placeholder="製品画像をドロップ"></image-slot>
     </div>
   </section>
 
   <!-- ══════════ R&D (dark, image left) ══════════ -->
-  <section id="rd" data-nav-bg="#1A3A2A" data-r="split" style="display: flex; flex-direction: row; min-height: 100vh; background: var(--green-deep);">
+  <section id="rd" data-nav-bg="#1A3A2A" data-r="split" style="display: flex; flex-direction: row; min-height: 80vh; background: var(--green-deep);">
     <!-- Left 70% image -->
-    <div data-r="split-b" style="width: 70%; position: relative; background: #EFEBE2; border-right: 1px solid rgba(245,240,232,0.10);">
-      <img src="assets/rd-research.webp" alt="次世代のロボットへ" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center;">
+    <div data-r="split-b" style="width: 58%; position: relative; background: #EFEBE2; border-right: 1px solid rgba(245,240,232,0.10);">
+      <image-slot id="rdImg" shape="rect" placeholder="研究開発の画像をドロップ"></image-slot>
     </div>
 
     <!-- Right 30% -->
-    <div data-r="split-a" style="width: 30%; display: flex; flex-direction: column; justify-content: space-between; padding: 80px 40px;">
+    <div data-r="split-a" style="width: 42%; display: flex; flex-direction: column; justify-content: space-between; padding: 96px 64px;">
       <div>
-        <span style="color: var(--gold); letter-spacing: 0.35em; font-size: 10px; font-family: var(--font-mono); text-transform: uppercase; display: block; margin-bottom: 32px;">研究開発</span>
+        <span style="color: var(--gold); letter-spacing: 0.35em; font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; display: block; margin-bottom: 32px;">研究開発</span>
         <h2 style="margin: 0; font-size: 36px; font-weight: 300; color: var(--cream); letter-spacing: 0.05em; margin-bottom: 4px;">次世代のロボットへ</h2>
-        <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); margin-bottom: 32px;">Research &amp; Development</p>
+        <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono); margin-bottom: 32px;">Research &amp; Development</p>
         <div style="width: 32px; height: 1px; background: var(--gold); margin-bottom: 32px;"></div>
-        <p style="margin: 0; color: rgba(245,240,232,0.70); font-size: 14px; line-height: 2; font-weight: 300;">私たちは、実社会の経済的に価値ある領域へロボット群を展開し、協調的で見識ある姿勢でその影響を導くことで、この使命を追求します。</p>
+        <p style="margin: 0; color: rgba(245,240,232,0.70); font-size: 15px; line-height: 2; font-weight: 300;">私たちは、実社会の経済的に価値ある領域へロボット群を展開し、協調的で見識ある姿勢でその影響を導くことで、この使命を追求します。</p>
       </div>
 
       <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 40px 0;">
         <div style="border-top: 1px solid rgba(245,240,232,0.10);">
           <sc-for list="{{ research }}" as="r" hint-placeholder-count="4">
             <div style="display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(245,240,232,0.10);">
-              <span style="color: rgba(184,150,46,0.5); font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.15em; padding-top: 2px; flex-shrink: 0;">{{ r.index }}</span>
+              <span style="color: rgba(184,150,46,0.5); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.15em; padding-top: 2px; flex-shrink: 0;">{{ r.index }}</span>
               <div>
-                <p style="margin: 0; color: var(--cream); font-size: 12px; letter-spacing: 0.12em; font-weight: 300; margin-bottom: 2px;">{{ r.title }}</p>
-                <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 10px; line-height: 1.5; font-family: var(--font-mono);">{{ r.desc }}</p>
+                <p style="margin: 0; color: var(--cream); font-size: 13px; letter-spacing: 0.12em; font-weight: 300; margin-bottom: 2px;">{{ r.title }}</p>
+                <p style="margin: 0; color: rgba(245,240,232,0.35); font-size: 12px; line-height: 1.5; font-family: var(--font-mono);">{{ r.desc }}</p>
               </div>
             </div>
           </sc-for>
         </div>
       </div>
 
-      <p style="margin: 0; color: rgba(245,240,232,0.25); font-size: 9px; letter-spacing: 0.2em; font-family: var(--font-mono); text-transform: uppercase;">身体性AI・リアルタイム物理</p>
+      <p style="margin: 0; color: rgba(245,240,232,0.25); font-size: 11px; letter-spacing: 0.2em; font-family: var(--font-mono); text-transform: uppercase;">身体性AI・リアルタイム物理</p>
     </div>
   </section>
 
@@ -404,25 +366,52 @@
     <div data-r="wrap" style="max-width: 1152px; margin: 0 auto; padding: 0 40px;">
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">イベント</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">イベント</span>
       </div>
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 56px;">
         <h2 style="margin: 0; color: var(--green-deep); font-weight: 300; line-height: 1.2; font-size: 44px; letter-spacing: 0.2em;">出展・イベント情報</h2>
-        <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Events</p>
+        <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Events</p>
       </div>
 
       <div style="border-top: 1px solid rgba(26,58,42,0.10);">
         <sc-for list="{{ events }}" as="ev" hint-placeholder-count="4">
-          <div style="display: flex; align-items: center; gap: 40px; padding: 28px 0; border-bottom: 1px solid rgba(26,58,42,0.10); cursor: default; transition: background 0.3s; flex-wrap: wrap;" style-hover="background: rgba(26,58,42,0.02);">
+          <div style="border-bottom: 1px solid rgba(26,58,42,0.10);">
+          <div onClick="{{ ev.toggle }}" role="button" aria-expanded="{{ ev.open }}" style="display: flex; align-items: center; gap: 40px; padding: 28px 0; cursor: pointer; transition: background 0.3s; flex-wrap: wrap;" style-hover="background: rgba(26,58,42,0.02);">
             <div style="flex-shrink: 0; width: 120px;">
-              <span style="color: var(--gold); font-size: 13px; font-family: var(--font-mono); letter-spacing: 0.1em; display: block;">{{ ev.date }}</span>
-              <span style="color: rgba(26,58,42,0.40); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase;">{{ ev.tag }}</span>
+              <span style="color: var(--gold); font-size: 15px; font-family: var(--font-mono); letter-spacing: 0.1em; display: block;">{{ ev.date }}</span>
+              <span style="color: rgba(26,58,42,0.40); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase;">{{ ev.tag }}</span>
             </div>
             <div style="flex: 1; min-width: 220px;">
               <p style="margin: 0; color: var(--green-deep); font-size: 20px; font-weight: 300; letter-spacing: 0.08em; margin-bottom: 6px;">{{ ev.title }}</p>
-              <p style="margin: 0; color: rgba(26,58,42,0.50); font-size: 12px; letter-spacing: 0.1em; font-family: var(--font-mono);">{{ ev.venue }}</p>
+              <p style="margin: 0; color: rgba(26,58,42,0.50); font-size: 13px; letter-spacing: 0.1em; font-family: var(--font-mono);">{{ ev.venue }}</p>
             </div>
-            <span style="flex-shrink: 0; white-space: nowrap; color: var(--gold); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; border: 1px solid rgba(184,150,46,0.4); padding: 8px 16px;">{{ ev.status }}</span>
+            <span style="flex-shrink: 0; white-space: nowrap; color: var(--gold); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; border: 1px solid rgba(184,150,46,0.4); padding: 8px 16px;">{{ ev.status }}</span>
+            <svg style="flex-shrink: 0; width: 18px; height: 18px; color: var(--gold); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); transform: {{ ev.chevron }};" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+          <sc-if value="{{ ev.open }}" hint-placeholder-val="{{ false }}">
+            <div data-r="ev-detail" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; padding: 8px 0 48px 160px;">
+              <div style="position: relative; aspect-ratio: 4 / 3; background: rgba(26,58,42,0.04); border: 1px solid rgba(26,58,42,0.10); overflow: hidden;">
+                <image-slot id="{{ ev.slotId }}" shape="rect" placeholder="出展ブースの写真をドロップ"></image-slot>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 24px;">
+                <div style="border-top: 1px solid rgba(26,58,42,0.12);">
+                  <div style="display: flex; gap: 24px; padding: 14px 0; border-bottom: 1px solid rgba(26,58,42,0.12);">
+                    <span style="flex-shrink: 0; width: 72px; color: rgba(26,58,42,0.50); font-size: 13px; letter-spacing: 0.15em;">会期</span>
+                    <span style="color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.05em;">{{ ev.periodText }}</span>
+                  </div>
+                  <div style="display: flex; gap: 24px; padding: 14px 0; border-bottom: 1px solid rgba(26,58,42,0.12);">
+                    <span style="flex-shrink: 0; width: 72px; color: rgba(26,58,42,0.50); font-size: 13px; letter-spacing: 0.15em;">会場</span>
+                    <span style="color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.05em;">{{ ev.venue }}</span>
+                  </div>
+                  <div style="display: flex; gap: 24px; padding: 14px 0; border-bottom: 1px solid rgba(26,58,42,0.12);">
+                    <span style="flex-shrink: 0; width: 72px; color: rgba(26,58,42,0.50); font-size: 13px; letter-spacing: 0.15em;">展示内容</span>
+                    <span style="color: var(--green-deep); font-size: 15px; font-weight: 300; letter-spacing: 0.05em;">{{ ev.exhibit }}</span>
+                  </div>
+                </div>
+                <p style="margin: 0; color: rgba(26,58,42,0.70); font-size: 15px; line-height: 2; font-weight: 300; text-wrap: pretty;">{{ ev.detail }}</p>
+              </div>
+            </div>
+          </sc-if>
           </div>
         </sc-for>
       </div>
@@ -434,25 +423,25 @@
     <div data-r="wrap" style="max-width: 1152px; margin: 0 auto; padding: 0 40px;">
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">企業情報</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">企業情報</span>
       </div>
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
         <h2 style="margin: 0; color: var(--cream); font-weight: 300; line-height: 1.2; font-size: 44px; letter-spacing: 0.2em;">会社概要</h2>
-        <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Company</p>
+        <p style="margin: 0; color: rgba(245,240,232,0.40); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-mono);">Company</p>
       </div>
 
       <div style="max-width: 720px; margin: 32px 0 56px;">
-        <p style="margin: 0 0 24px; color: rgba(245,240,232,0.70); font-size: 15px; line-height: 2.1; font-weight: 300; text-wrap: pretty;">利休ロボティクスは、ロボット技術を研究開発に留めるのではなく、実際に使われる「商品」として社会へ届けるロボティクス企業です。</p>
-        <p style="margin: 0; color: rgba(245,240,232,0.70); font-size: 15px; line-height: 2.1; font-weight: 300; text-wrap: pretty;">サービス、農業、生活、介護など、人と密接に関わる領域を中心に、ロボットシステムの企画・開発から商品化、製造、販売までを一貫して行います。</p>
+        <p style="margin: 0 0 24px; color: rgba(245,240,232,0.70); font-size: 16px; line-height: 2.1; font-weight: 300; text-wrap: pretty;">利休ロボティクスは、ロボット技術を研究開発に留めるのではなく、実際に使われる「商品」として社会へ届けるロボティクス企業です。</p>
+        <p style="margin: 0; color: rgba(245,240,232,0.70); font-size: 16px; line-height: 2.1; font-weight: 300; text-wrap: pretty;">サービス、農業、生活、介護など、人と密接に関わる領域を中心に、ロボットシステムの企画・開発から商品化、製造、販売までを一貫して行います。</p>
       </div>
       <div style="border-top: 1px solid rgba(245,240,232,0.10);">
         <sc-for list="{{ company }}" as="row" hint-placeholder-count="7">
           <div style="display: flex; align-items: flex-start; gap: 40px; padding: 22px 0; border-bottom: 1px solid rgba(245,240,232,0.10); flex-wrap: wrap;">
             <div data-r="co-label" style="flex-shrink: 0; width: 200px; display: flex; flex-direction: column; gap: 2px;">
-              <span style="color: rgba(245,240,232,0.85); font-size: 13px; letter-spacing: 0.15em; font-weight: 300;">{{ row.label }}</span>
-              <span style="color: rgba(184,150,46,0.7); font-size: 9px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase;">{{ row.en }}</span>
+              <span style="color: rgba(245,240,232,0.85); font-size: 15px; letter-spacing: 0.15em; font-weight: 300;">{{ row.label }}</span>
+              <span style="color: rgba(184,150,46,0.7); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase;">{{ row.en }}</span>
             </div>
-            <p style="margin: 0; flex: 1; min-width: 240px; color: rgba(245,240,232,0.60); font-size: 14px; line-height: 1.9; font-weight: 300; white-space: pre-line;">{{ row.value }}</p>
+            <p style="margin: 0; flex: 1; min-width: 240px; color: rgba(245,240,232,0.60); font-size: 15px; line-height: 1.9; font-weight: 300; white-space: pre-line;">{{ row.value }}</p>
           </div>
         </sc-for>
       </div>
@@ -466,17 +455,17 @@
     <div data-r="wrap" style="max-width: 896px; margin: 0 auto; padding: 0 40px; position: relative;">
       <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
         <div style="width: 32px; height: 1px; background: var(--gold);"></div>
-        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 12px; text-transform: uppercase;">お問い合わせ</span>
+        <span style="color: var(--gold); letter-spacing: 0.4em; font-size: 13px; text-transform: uppercase;">お問い合わせ</span>
       </div>
 
       <div data-r="grid2" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start;">
         <div>
           <h2 data-r="contact-h" style="margin: 0; color: var(--green-deep); font-weight: 300; line-height: 1.2; font-size: 48px; letter-spacing: 0.2em; margin-bottom: 20px; white-space: nowrap;">ご連絡ください</h2>
           <div style="width: 32px; height: 1px; background: var(--gold); margin-bottom: 24px;"></div>
-          <p style="margin: 0; color: rgba(26,58,42,0.60); font-size: 14px; line-height: 2;">ご質問・ご相談・ご提案など、お気軽にお問い合わせください。担当者より折り返しご連絡いたします。</p>
+          <p style="margin: 0; color: rgba(26,58,42,0.60); font-size: 15px; line-height: 2;">ご質問・ご相談・ご提案など、お気軽にお問い合わせください。担当者より折り返しご連絡いたします。</p>
           <div style="margin-top: 40px;">
-            <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.1em; margin-bottom: 8px;">または直接メールにて</p>
-            <a href="mailto:info@rikyurobotics.com" style="color: var(--gold); font-size: 14px; letter-spacing: 0.05em; text-decoration: none; transition: color 0.2s;" style-hover="color: var(--gold-light);">info@rikyurobotics.com</a>
+            <p style="margin: 0; color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.1em; margin-bottom: 8px;">または直接メールにて</p>
+            <a href="mailto:info@rikyurobotics.com" style="color: var(--gold); font-size: 15px; letter-spacing: 0.05em; text-decoration: none; transition: color 0.2s;" style-hover="color: var(--gold-light);">info@rikyurobotics.com</a>
           </div>
         </div>
 
@@ -484,25 +473,25 @@
           <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px 0;">
               <div style="width: 40px; height: 1px; background: var(--gold);"></div>
-              <p style="margin: 0; color: var(--green-deep); font-size: 16px; line-height: 2; white-space: pre-line;">お問い合わせありがとうございます。
+              <p style="margin: 0; color: var(--green-deep); font-size: 17px; line-height: 2; white-space: pre-line;">お問い合わせありがとうございます。
 担当者より折り返しご連絡いたします。</p>
             </div>
           </sc-if>
           <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
             <form onSubmit="{{ onSubmit }}" style="display: flex; flex-direction: column; gap: 32px;">
               <div>
-                <label style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.1em; display: block; margin-bottom: 4px;">お名前</label>
-                <input type="text" required="" value="{{ name }}" onChange="{{ onName }}" placeholder="山田 太郎" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(26,58,42,0.20); padding: 12px 0; color: var(--green-deep); font-size: 14px; font-family: var(--font-base); outline: none; transition: border-color 0.2s;" style-focus="border-color: var(--gold);">
+                <label style="color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.1em; display: block; margin-bottom: 4px;">お名前</label>
+                <input type="text" required="" value="{{ name }}" onChange="{{ onName }}" placeholder="山田 太郎" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(26,58,42,0.20); padding: 12px 0; color: var(--green-deep); font-size: 15px; font-family: var(--font-base); outline: none; transition: border-color 0.2s;" style-focus="border-color: var(--gold);">
               </div>
               <div>
-                <label style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.1em; display: block; margin-bottom: 4px;">メールアドレス</label>
-                <input type="email" required="" value="{{ email }}" onChange="{{ onEmail }}" placeholder="taro@example.com" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(26,58,42,0.20); padding: 12px 0; color: var(--green-deep); font-size: 14px; font-family: var(--font-base); outline: none; transition: border-color 0.2s;" style-focus="border-color: var(--gold);">
+                <label style="color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.1em; display: block; margin-bottom: 4px;">メールアドレス</label>
+                <input type="email" required="" value="{{ email }}" onChange="{{ onEmail }}" placeholder="taro@example.com" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(26,58,42,0.20); padding: 12px 0; color: var(--green-deep); font-size: 15px; font-family: var(--font-base); outline: none; transition: border-color 0.2s;" style-focus="border-color: var(--gold);">
               </div>
               <div>
-                <label style="color: rgba(26,58,42,0.40); font-size: 12px; letter-spacing: 0.1em; display: block; margin-bottom: 4px;">メッセージ</label>
-                <textarea required="" rows="5" value="{{ message }}" onChange="{{ onMessage }}" placeholder="ご用件をご記入ください..." style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(26,58,42,0.20); padding: 12px 0; color: var(--green-deep); font-size: 14px; font-family: var(--font-base); outline: none; resize: none; transition: border-color 0.2s;" style-focus="border-color: var(--gold);"></textarea>
+                <label style="color: rgba(26,58,42,0.40); font-size: 13px; letter-spacing: 0.1em; display: block; margin-bottom: 4px;">メッセージ</label>
+                <textarea required="" rows="5" value="{{ message }}" onChange="{{ onMessage }}" placeholder="ご用件をご記入ください..." style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(26,58,42,0.20); padding: 12px 0; color: var(--green-deep); font-size: 15px; font-family: var(--font-base); outline: none; resize: none; transition: border-color 0.2s;" style-focus="border-color: var(--gold);"></textarea>
               </div>
-              <button type="submit" style="align-self: flex-start; border: 1px solid var(--gold); color: var(--gold); background: transparent; font-size: 12px; letter-spacing: 0.3em; padding: 12px 32px; cursor: pointer; transition: all 0.3s;" style-hover="background: var(--gold); color: var(--cream);">送信する</button>
+              <button type="submit" style="align-self: flex-start; border: 1px solid var(--gold); color: var(--gold); background: transparent; font-size: 13px; letter-spacing: 0.3em; padding: 12px 32px; cursor: pointer; transition: all 0.3s;" style-hover="background: var(--gold); color: var(--cream);">送信する</button>
             </form>
           </sc-if>
         </div>
@@ -515,11 +504,11 @@
     <div style="max-width: 1152px; margin: 0 auto;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px;">
         <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="color: rgba(245,240,232,0.80); letter-spacing: 0.2em; font-size: 14px;">利休</span>
-          <span style="color: rgba(184,150,46,0.60); letter-spacing: 0.4em; font-size: 12px;">ROBOTICS</span>
+          <span style="color: rgba(245,240,232,0.80); letter-spacing: 0.2em; font-size: 15px;">利休</span>
+          <span style="color: rgba(184,150,46,0.60); letter-spacing: 0.4em; font-size: 13px;">ROBOTICS</span>
         </div>
-        <p style="margin: 0; color: rgba(245,240,232,0.30); font-size: 12px; letter-spacing: 0.1em; text-align: center;">© 2026 株式会社利休 All rights reserved.</p>
-        <a href="#top" style="color: rgba(245,240,232,0.40); font-size: 12px; letter-spacing: 0.1em; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s;" style-hover="color: var(--gold);">
+        <p style="margin: 0; color: rgba(245,240,232,0.30); font-size: 13px; letter-spacing: 0.1em; text-align: center;">© 2026 株式会社利休 All rights reserved.</p>
+        <a href="#top" style="color: rgba(245,240,232,0.40); font-size: 13px; letter-spacing: 0.1em; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s;" style-hover="color: var(--gold);">
           <svg style="width: 12px; height: 12px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 15l7-7 7 7"></path>
           </svg>
@@ -528,7 +517,7 @@
       </div>
       <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(245,240,232,0.10); display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
         <sc-for list="{{ footerNav }}" as="item" hint-placeholder-count="3">
-          <a href="{{ item.href }}" style="color: rgba(245,240,232,0.30); font-size: 12px; letter-spacing: 0.1em; text-decoration: none; transition: color 0.2s;" style-hover="color: rgba(245,240,232,0.60);">{{ item.label }}</a>
+          <a href="{{ item.href }}" style="color: rgba(245,240,232,0.30); font-size: 13px; letter-spacing: 0.1em; text-decoration: none; transition: color 0.2s;" style-hover="color: rgba(245,240,232,0.60);">{{ item.label }}</a>
         </sc-for>
       </div>
     </div>
@@ -707,14 +696,14 @@ class Component extends DCLogic {
         { text: '一歩先の視点', color: gold },
         { text: 'で、社会に新しい価値を提供し続ける。', color: '' },
       ],
-      counter: String(this.state.slide + 1).padStart(2, '0') + ' / 04',
+      counter: String(this.state.slide + 1).padStart(2, '0') + ' / 02',
       trackTransform: 'translateX(-' + (this.state.slide * 100) + '%)',
-      dots: Array.from({ length: 4 }, (_, i) => ({
+      dots: Array.from({ length: 2 }, (_, i) => ({
         color: i === this.state.slide ? '#B8962E' : 'rgba(245,240,232,0.2)',
         onClick: () => this.setState({ slide: i }),
       })),
-      onPrev: () => this.setState(s => ({ slide: (s.slide + 3) % 4 })),
-      onNext: () => this.setState(s => ({ slide: (s.slide + 1) % 4 })),
+      onPrev: () => this.setState(s => ({ slide: (s.slide + 1) % 2 })),
+      onNext: () => this.setState(s => ({ slide: (s.slide + 1) % 2 })),
       research: [
         { index: '01', title: 'DEPENDABLE', desc: '初日から稼働できるロボット' },
         { index: '02', title: 'EVOLVING', desc: '経験から学び、進化するロボット' },
@@ -730,10 +719,14 @@ class Component extends DCLogic {
         { label: 'お問い合わせ', en: 'Contact', value: 'info@rikyurobotics.com' },
       ],
       events: [
-        { date: '2026.06.11', tag: 'Exhibition', title: 'ROBOT TECHNOLOGY JAPAN 2026', venue: 'Aichi Sky Expo', status: '出展' },
-        { date: '2026.11.19', tag: 'Exhibition', title: '次世代ものづくり基盤技術産業展 — TECH Biz EXPO 2026 —', venue: 'ポートメッセなごや', status: '出展予定' },
-        { date: '2026.12.02', tag: 'Exhibition', title: 'RoboNext2026', venue: 'インテックス大阪', status: '出展予定' },
-      ],
+        { date: '2026.06.11', tag: 'Exhibition', title: 'ROBOT TECHNOLOGY JAPAN 2026', venue: 'Aichi Sky Expo', status: '出展', slotId: 'evimg1', exhibit: 'バリ取りデモ機', detail: '展示会向けに開発したバリ取りデモ機を出展し、来場者の皆さまに実機の動作をご覧いただきました。' },
+        { date: '2026.11.19', tag: 'Exhibition', title: '次世代ものづくり基盤技術産業展 — TECH Biz EXPO 2026 —', venue: 'ポートメッセなごや', status: '出展', slotId: 'evimg2', exhibit: 'SmartROBOX', detail: 'SmartROBOX シリーズを出展し、カスタマイズ可能なロボットセルの導入事例をご紹介しました。' },
+        { date: '2026.12.02', tag: 'Exhibition', title: 'RoboNext2026', venue: 'インテックス大阪', status: '出展', slotId: 'evimg3', exhibit: 'SmartROBOX', detail: 'サービス・飲食分野に向けた SmartROBOX のデモンストレーションを実施しました。' },
+        { date: '2027.03.12', tag: 'Exhibition', title: '東北ロボット展2027', venue: 'サンフェスタ（宮城県仙台市）', period: '2027.03.12（金）– 03.13（土）',  status: '出展予定', slotId: 'evimg4', exhibit: '未定', detail: '詳細は決まり次第お知らせいたします。' },
+      ].map((e, i) => {
+        const open = this.state.openEvent === i;
+        return { ...e, periodText: e.period || e.date, open, chevron: open ? 'rotate(180deg)' : 'rotate(0deg)', toggle: () => this.setState(s => ({ openEvent: s.openEvent === i ? null : i })) };
+      }),
       capabilities: [
         { index: '01', title: 'かしこさ（インテリジェンス）', desc: '状況に合わせて動きを変え、自動で最適な作業を選びます' },
         { index: '02', title: '柔軟なデザイン', desc: '用途に応じて構成を変え、さまざまな作業に対応できます' },
